@@ -1,0 +1,9 @@
+fastapi==0.143.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+numpy==2.5.5
+opencv-python-headless==4.14.0.94
+onnxruntime==1.32.0
+fpdf2==2.8.9
+Pillow==12.3.0
+matplotlib==3.11.2
