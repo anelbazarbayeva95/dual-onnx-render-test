@@ -18,6 +18,18 @@ This is not the DUAL backend. It only does the heavy part of a screening: crop a
    - `ORT_THREADS`: `1`
 4. When it says Live, open `https://<your-service>.onrender.com/mem` to check it's up.
 
+## Deploy on Google Cloud Run
+
+Render free crashed after 2 photos (out of memory), so we're also testing Cloud Run. In Cloud Shell:
+
+```bash
+git clone https://github.com/anelbazarbayeva95/dual-onnx-render-test.git && cd dual-onnx-render-test
+```
+
+```bash
+gcloud run deploy dual-onnx-test --source . --region us-east1 --memory 1Gi --cpu 1 --max-instances 1 --execution-environment gen2 --allow-unauthenticated
+```
+
 ## Run the test
 
 From a laptop with our Datasets folder:
@@ -56,7 +68,8 @@ Also check `median_wait_per_photo_s`. If it's well over 10 seconds, Render free 
 - `dual_seed42.onnx`: our seed 42 model converted to ONNX, same results as PyTorch on all 1,024 validation eyes
 - `frozen_settings.json`: copy of `results/calibration/frozen_settings.json`
 - `requirements.txt`
+- `Dockerfile`: for Cloud Run
 
 ## After the test
 
-Delete the Render service. I'll delete this repo.
+Delete the Render service and the Cloud Run service. I'll delete this repo.
